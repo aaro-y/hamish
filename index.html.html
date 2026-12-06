@@ -1,0 +1,253 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>هامش | Hamish (Copy)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600&display=swap">
+<style>
+/* Layout: عمود واحد في الوسط: العنوان، اختيار القسم، الحاسبة، ثم أثر الخصم */
+:root{
+  color-scheme:light;
+  --bg:#f6f6f2; --surface:#fdfdfb; --navy:#1b2a4a; --muted:#56637f;
+  --field:#e6ebf5; --line:#c9d3e8; --faint:#97a2bb;
+  --green:#1f6b45; --green-bg:#e3f1e8; --yellow:#7a5800; --yellow-bg:#fbf0cc; --red:#9c2b2b; --red-bg:#f8e3e1;
+  --body:"IBM Plex Sans Arabic",Tahoma,sans-serif; --display:"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--navy);font-family:var(--body);font-size:15px;line-height:1.7}
+.wrap{max-width:680px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{text-align:center;margin-bottom:24px}
+h1{font-family:var(--display);font-size:1.7rem;font-weight:600;margin:0}
+header p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+header::after{content:"";display:block;width:56px;height:2px;background:var(--navy);margin:14px auto 0;opacity:.35}
+h2{font-family:var(--display);font-size:1.15rem;font-weight:600;margin:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--field);padding:4px;border-radius:12px}
+.seg button{font:500 .95rem var(--body);color:var(--navy);background:none;border:0;border-radius:9px;padding:10px 8px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--surface)}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px;display:flex;flex-direction:column;gap:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0;justify-content:flex-end}
+.field label{font-weight:500;font-size:.9rem}
+.box{display:flex;align-items:center;gap:8px;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:0 12px}
+.box:focus-within{border-color:var(--navy);box-shadow:0 0 0 2px var(--line)}
+.box input{flex:1;min-width:0;width:100%;border:0;background:none;outline:0;font:500 1rem var(--body);color:var(--navy);padding:10px 0;text-align:right;font-variant-numeric:tabular-nums}
+.box input::placeholder{color:var(--faint);font-weight:400;opacity:.85}
+.box span{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.box.auto{background:var(--surface);border-style:dashed}
+.err{color:var(--red);font-size:.82rem}
+.err:empty{display:none}
+.group{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.group h3{margin:0;font-size:.95rem;font-weight:600}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.results{background:var(--field);border-radius:12px;padding:6px 16px;margin:0}
+.row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row dt{font-size:.92rem}
+.row dt small{display:block;color:var(--muted);font-size:.8rem}
+.row dd{margin:0;font-weight:600;font-size:1.05rem;font-variant-numeric:tabular-nums;margin-inline-start:auto}
+.row.main dd{font-family:var(--display);font-size:1.35rem}
+.hint{color:var(--muted);font-size:.83rem;margin:0}
+.link{font:500 .83rem var(--body);color:var(--navy);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.status{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:12px 14px;border:1px solid currentColor}
+.status i{flex:none;width:12px;height:12px;border-radius:50%;background:currentColor;margin-top:7px}
+.status strong{display:block}
+.green{color:var(--green);background:var(--green-bg)}
+.yellow{color:var(--yellow);background:var(--yellow-bg)}
+.red{color:var(--red);background:var(--red-bg)}
+.idle{color:var(--muted);background:var(--field)}
+.max{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 16px;background:var(--navy);color:var(--surface);border-radius:14px;padding:16px 20px;box-shadow:0 6px 18px rgba(27,42,74,.18)}
+.max span{font-weight:500;font-size:.98rem}
+.max strong{font-family:var(--display);font-size:1.8rem;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums;margin-inline-start:auto}
+button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+@media (max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}section.card{padding:16px}h1{font-size:1.5rem}}
+</style>
+
+<div class="wrap" dir="rtl" lang="ar">
+<header>
+  <h1>هامش | <bdi>Hamish</bdi></h1>
+  <p>أداة تسعيرك الذكي و أثر خصوماتك</p>
+</header>
+
+<div class="seg" role="group" aria-label="اختر القسم">
+  <button type="button" id="tabP" aria-pressed="true">تسعير المنتجات</button>
+  <button type="button" id="tabS" aria-pressed="false">تسعير الخدمات</button>
+</div>
+
+<section class="card" id="products" aria-labelledby="hp">
+  <h2 id="hp">تسعير المنتجات</h2>
+  <div class="grid">
+    <div class="field"><label for="pBase">تكلفة شراء أو إنتاج الوحدة</label><div class="box"><input id="pBase" inputmode="decimal" autocomplete="off" placeholder="0"><span>ر.س</span></div><div class="err"></div></div>
+    <div class="field"><label for="pPack">تكلفة التغليف للوحدة</label><div class="box"><input id="pPack" inputmode="decimal" autocomplete="off" placeholder="0"><span>ر.س</span></div><div class="err"></div></div>
+    <div class="field"><label for="pShip">تكلفة الشحن للوحدة</label><div class="box"><input id="pShip" inputmode="decimal" autocomplete="off" placeholder="0"><span>ر.س</span></div><div class="err"></div></div>
+    <div class="field"><label for="pOther">مصاريف أخرى للوحدة</label><div class="box"><input id="pOther" inputmode="decimal" autocomplete="off" placeholder="0"><span>ر.س</span></div><div class="err"></div></div>
+  </div>
+  <div class="seg" role="group" aria-label="طريقة التسعير">
+    <button type="button" id="byMargin" aria-pressed="true">أحدد هامش الربح</button>
+    <button type="button" id="byPrice" aria-pressed="false">أحدد سعر البيع</button>
+  </div>
+  <div class="field" id="pmWrap"><label for="pMargin">هامش الربح</label><div class="box"><input id="pMargin" inputmode="decimal" autocomplete="off" placeholder="مثال: 15"><span>%</span></div><div class="err"></div></div>
+  <div class="field" id="ppWrap" hidden><label for="pPrice">سعر بيع الوحدة</label><div class="box"><input id="pPrice" inputmode="decimal" autocomplete="off" placeholder="0"><span>ر.س</span></div><div class="err"></div></div>
+  <dl class="results" aria-live="polite">
+    <div class="row"><dt>إجمالي تكلفة الوحدة الواحدة</dt><dd id="rpCost">—</dd></div>
+    <div class="row"><dt>هامش الربح<small>نسبة الربح إلى التكلفة</small></dt><dd id="rpMargin">—</dd></div>
+    <div class="row"><dt>صافي الربح للوحدة الواحدة</dt><dd id="rpProfit">—</dd></div>
+    <div class="row main"><dt>سعر بيع الوحدة</dt><dd id="rpPrice">—</dd></div>
+  </dl>
+</section>
+
+<section class="card" id="services" aria-labelledby="hs" hidden>
+  <h2 id="hs">تسعير الخدمات</h2>
+  <div class="grid">
+    <div class="field"><label for="sWage">الأجر المستهدف للساعة</label><div class="box"><input id="sWage" inputmode="decimal" autocomplete="off" placeholder="0"><span>ر.س</span></div><div class="err"></div></div>
+    <div class="field"><label for="sHours">الساعات التقديرية للعمل</label><div class="box"><input id="sHours" inputmode="decimal" autocomplete="off" placeholder="0"><span>ساعة</span></div><div class="err"></div></div>
+  </div>
+  <div class="field"><label for="sTools">إجمالي تكلفة الاشتراكات والأدوات الشهرية</label><div class="box"><input id="sTools" inputmode="decimal" autocomplete="off" placeholder="0"><span>ر.س</span></div><div class="err"></div></div>
+  <div class="group">
+    <h3>ساعات العمل الشهرية المحتملة</h3>
+    <div class="grid three">
+      <div class="field"><label for="sDays">أيام العمل في الشهر</label><div class="box"><input id="sDays" inputmode="decimal" autocomplete="off" placeholder="مثال: 20"><span>يوم</span></div><div class="err"></div></div>
+      <div class="field"><label for="sDaily">عدد ساعات العمل اليومية</label><div class="box"><input id="sDaily" inputmode="decimal" autocomplete="off" placeholder="مثال: 8"><span>ساعة</span></div><div class="err"></div></div>
+      <div class="field"><label for="sTotal">مُجمل ساعات العمل الشهرية</label><div class="box auto"><input id="sTotal" readonly placeholder="تلقائي"><span>ساعة</span></div></div>
+    </div>
+  </div>
+  <dl class="results">
+    <div class="row"><dt>تكلفة ساعة العمل الواحدة<small id="rsBreak">الأجر المستهدف + نصيب الساعة من الأدوات</small></dt><dd id="rsHour">—</dd></div>
+  </dl>
+  <div class="field"><label for="sMargin">هامش الربح</label><div class="box"><input id="sMargin" inputmode="decimal" autocomplete="off" placeholder="مثال: 15"><span>%</span></div><div class="err"></div></div>
+  <dl class="results" aria-live="polite">
+    <div class="row"><dt>تكلفة الساعات التقديرية</dt><dd id="rsCost">—</dd></div>
+    <div class="row"><dt>صافي الربح</dt><dd id="rsProfit">—</dd></div>
+    <div class="row main"><dt>السعر النهائي للخدمة</dt><dd id="rsPrice">—</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="hd">
+  <h2 id="hd">أثر الخصم</h2>
+  <p class="hint"><span id="linkText"></span> <button type="button" class="link" id="relink" hidden>إعادة التعبئة التلقائية</button></p>
+  <div class="grid">
+    <div class="field"><label for="dCost" id="dCostL">إجمالي تكلفة المنتج</label><div class="box"><input id="dCost" inputmode="decimal" autocomplete="off" placeholder="0"><span>ر.س</span></div><div class="err"></div></div>
+    <div class="field"><label for="dMargin">هامش الربح</label><div class="box"><input id="dMargin" inputmode="decimal" autocomplete="off" placeholder="مثال: 15"><span>%</span></div><div class="err"></div></div>
+  </div>
+  <div class="field"><label for="dRate">نسبة الخصم</label><div class="box"><input id="dRate" inputmode="decimal" autocomplete="off" placeholder="اكتب نسبة الخصم"><span>%</span></div><div class="err"></div></div>
+  <dl class="results" aria-live="polite">
+    <div class="row"><dt>السعر قبل الخصم</dt><dd id="rdBefore">—</dd></div>
+    <div class="row"><dt>قيمة الخصم</dt><dd id="rdValue">—</dd></div>
+    <div class="row main"><dt>السعر الإجمالي بعد الخصم</dt><dd id="rdAfter">—</dd></div>
+    <div class="row"><dt>صافي الربح بعد الخصم</dt><dd id="rdProfit">—</dd></div>
+  </dl>
+  <div class="status idle" id="status" role="status"><i></i><div><strong id="stTitle"></strong><span id="stText"></span></div></div>
+  <div class="max"><span>أقصى خصم متاح</span><strong id="rdMax" aria-live="polite">—</strong></div>
+</section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+document.documentElement.lang='ar';document.documentElement.dir='rtl';
+let mode='p', priceMode=false, manual=false, linked={p:null,s:null}, rates={p:'',s:''};
+
+function parse(s){
+  s=s.trim().replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776)
+    .replace(/[%\s٬]/g,'').replace(/٫/g,'.');
+  if(/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(s)) s=s.replace(/,/g,''); else s=s.replace(/[,،]/,'.');
+  if(s==='') return null;
+  return /^(\d+\.?\d*|\.\d+)$/.test(s)?Number(s):NaN;
+}
+/* يعيد null للخانة الفارغة، و NaN للقيمة غير الصالحة مع إظهار السبب */
+function read(id,max,msg){
+  const el=$(id); let v=parse(el.value), e='';
+  if(Number.isNaN(v)) e='أدخل رقماً موجباً';
+  else if(v!==null&&max!==undefined&&v>max){e=msg;v=NaN}
+  el.closest('.field').querySelector('.err').textContent=e;
+  el.setAttribute('aria-invalid',e?'true':'false');
+  return v;
+}
+const ok=(...a)=>a.every(v=>v!==null&&Number.isFinite(v));
+const fmt=n=>(Math.abs(n)<0.005?0:n).toLocaleString('en-US',{maximumFractionDigits:2});
+const money=n=>n===null?'—':'⁦'+fmt(n)+'⁩ ر.س';
+const pct=n=>n===null?'—':'⁦'+fmt(n)+'%⁩';
+const set=(id,t)=>$(id).textContent=t;
+
+function products(){
+  const parts=['pBase','pPack','pShip','pOther'].map(i=>read(i));
+  const m=read('pMargin'), sp=read('pPrice');
+  let cost=null,margin=null,price=null,profit=null;
+  if(parts.some(v=>v!==null)&&!parts.some(Number.isNaN)) cost=parts.reduce((a,v)=>a+(v||0),0);
+  if(cost!==null){
+    if(!priceMode&&ok(m)){margin=m;price=cost*(1+m/100);profit=price-cost}
+    if(priceMode&&ok(sp)){price=sp;profit=sp-cost;margin=cost>0?profit/cost*100:null}
+  } else if(priceMode&&ok(sp)) price=sp;
+  set('rpCost',money(cost));set('rpMargin',pct(margin));set('rpProfit',money(profit));set('rpPrice',money(price));
+  linked.p={cost,margin};
+}
+function services(){
+  const wage=read('sWage'),hours=read('sHours'),tools=read('sTools');
+  const days=read('sDays',31,'الشهر لا يتجاوز 31 يوماً'),daily=read('sDaily',24,'اليوم لا يتجاوز 24 ساعة'),m=read('sMargin');
+  const total=ok(days,daily)?days*daily:null;
+  $('sTotal').value=total===null?'':fmt(total);
+  let hour=null,cost=null,price=null,profit=null,share=null;
+  if(ok(wage,tools)&&total>0){share=tools/total;hour=wage+share}
+  if(hour!==null&&ok(hours)) cost=hour*hours;
+  if(cost!==null&&ok(m)){price=cost*(1+m/100);profit=price-cost}
+  set('rsBreak',share===null?'الأجر المستهدف + نصيب الساعة من الأدوات':'الأجر '+fmt(wage)+' + نصيب الأدوات '+fmt(share)+' ر.س');
+  set('rsHour',money(hour));set('rsCost',money(cost));set('rsProfit',money(profit));set('rsPrice',money(price));
+  linked.s={cost,margin:ok(m)?m:null};
+}
+function discount(){
+  const name=mode==='p'?'تسعير المنتجات':'تسعير الخدمات';
+  set('dCostL',mode==='p'?'إجمالي تكلفة المنتج':'إجمالي تكلفة الخدمة');
+  const src=linked[mode];
+  if(!manual){
+    $('dCost').value=src.cost===null?'':fmt(src.cost);
+    $('dMargin').value=src.margin===null?'':fmt(src.margin);
+  }
+  set('linkText',manual?'تستخدم الآن أرقاماً أدخلتها يدوياً.':'تُعبّأ التكلفة والهامش تلقائياً من قسم '+name+'، ويمكنك تعديلها.');
+  $('relink').hidden=!manual;
+  let cost,m;
+  if(manual){
+    cost=read('dCost');
+    /* الهامش قد يكون سالباً إذا كان منقولاً من سعر بيع أقل من التكلفة */
+    const raw=$('dMargin').value.trim(), neg=/^[-−]/.test(raw);
+    if(neg){const v=parse(raw.slice(1));m=v===null?NaN:-v;$('dMargin').closest('.field').querySelector('.err').textContent=Number.isNaN(m)?'أدخل رقماً صحيحاً':''}
+    else m=read('dMargin');
+  } else {
+    cost=src.cost;m=src.margin;
+    ['dCost','dMargin'].forEach(i=>$(i).closest('.field').querySelector('.err').textContent='');
+  }
+  const r=read('dRate',100,'نسبة الخصم لا تتجاوز 100%');
+  let before=null,value=null,after=null,p0=null,p1=null;
+  if(ok(cost,m)&&cost>0){before=cost*(1+m/100);p0=before-cost}
+  if(before!==null&&ok(r)){value=before*r/100;after=before-value;p1=after-cost}
+  set('rdBefore',money(before));set('rdValue',money(value));set('rdAfter',money(after));set('rdProfit',money(p1));
+
+  let cls='idle',title='بانتظار البيانات',text='أدخل التكلفة وهامش الربح ونسبة الخصم ليظهر المؤشر.';
+  const red=p1!==null&&p1<=cost*1e-9;
+  if(p1!==null){
+    if(red){cls='red';title='';text='الخصم استهلك كامل الربح وتجاوز التكلفة بمقدار '+money(p1)+'.'}
+    else if(p1>=p0*0.5-cost*1e-9){cls='green';title='';text='خصم آمن، المتبقي من صافي الربح قبل الخصم '+money(p1)+' من أصل '+money(p0)}
+    else{cls='yellow';title='';text='الربح في منطقة حرجة (المتبقي '+money(p1)+' من أصل '+money(p0)+')، وأي مصروف إضافي أو تعديل قد يقلّصه.'}
+  }
+  $('status').className='status '+cls;set('stTitle',title);set('stText',text);
+
+  /* يُقرّب للأسفل حتى لا تتجاوز النسبة المعروضة حد الربح */
+  set('rdMax',p0===null?'—':pct(Math.floor(Math.max(p0,0)/before*10000+1e-6)/100));
+}
+function update(){products();services();discount()}
+
+function choose(s){
+  /* لكل قسم نسبة خصم خاصة به، فلا تنتقل من قسم إلى آخر */
+  if(mode!==s){manual=false;rates[mode]=$('dRate').value;$('dRate').value=rates[s]}
+  mode=s;$('products').hidden=s!=='p';$('services').hidden=s!=='s';
+  $('tabP').setAttribute('aria-pressed',s==='p');$('tabS').setAttribute('aria-pressed',s==='s');update();
+}
+function method(p){
+  priceMode=p;$('pmWrap').hidden=p;$('ppWrap').hidden=!p;
+  $('byMargin').setAttribute('aria-pressed',!p);$('byPrice').setAttribute('aria-pressed',p);update();
+}
+$('tabP').onclick=()=>choose('p');$('tabS').onclick=()=>choose('s');
+$('byMargin').onclick=()=>method(false);$('byPrice').onclick=()=>method(true);
+$('relink').onclick=()=>{manual=false;update()};
+document.addEventListener('input',e=>{if(e.target.id==='dCost'||e.target.id==='dMargin')manual=true;update()});
+document.querySelectorAll('input').forEach(i=>i.value='');
+update();
+</script>
+
+
+</body></html>
